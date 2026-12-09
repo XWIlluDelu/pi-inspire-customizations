@@ -1,21 +1,25 @@
-# INSΠRE customizations
+# Inspire extension adapters
 
-User-owned presentation profiles for [INSΠRE](https://github.com/XWIlluDelu/pi-inspire),
-adapted to the Pi extensions you use. INSΠRE provides the shared interface and
-rendering engine; your profile supplies presentation rules and tool mappings.
+The [personal profile](profiles/personal.json) tells [Inspire](https://github.com/XWIlluDelu/pi-inspire)
+how to display activity from your Pi extensions. The adapters are JSON declarations; Pi still
+runs the extensions.
 
-## Profiles
+## Adapters
 
-- [`profiles/personal.json`](profiles/personal.json): FFF search, Intercom, web tools, and Magic Context presentations.
-- [`profiles/native.json`](profiles/native.json): an empty starting profile that uses INSΠRE's built-in Pi presentations and generic cards for other tools.
+- [FFF](modules/fff/presentation.json): search and file-finding cards. Turn this adapter off
+  if you use Pi's built-in `grep` and `find` instead of FFF.
+- [Intercom](modules/intercom/presentation.json): Intercom tool calls.
+- [Web tools](modules/web/presentation.json): search results, source checks and retrieved content.
+- [Magic Context](modules/magic-context/presentation.json): context-management tool calls.
 
-Keep mappings that match your Pi setup. The personal profile maps `grep` and `find`
-to FFF rules; remove those mappings if you use Pi's native tools instead.
+Use **Settings → Adapters** to turn individual adapters on or off. Changes take effect immediately
+and are saved in Inspire preferences, not in this repository. Turning an adapter off restores the
+built-in or generic presentation without disabling the Pi extension.
 
 ## Set up
 
-Keep this repository in your user configuration directory, separately from the
-application checkout. On Linux:
+Clone this repository separately from Inspire and select its profile in the environment that
+starts the Inspire Host. For example, on Linux:
 
 ```sh
 customizations="${XDG_CONFIG_HOME:-$HOME/.config}/inspire/customizations"
@@ -23,16 +27,12 @@ git clone https://github.com/XWIlluDelu/pi-inspire-customizations.git "$customiz
 export INSPIRE_TOOL_PRESENTATIONS_PATH="$customizations/profiles/personal.json"
 ```
 
-Set the variable in the environment that starts the INSΠRE Host. Changing the
-configured path takes effect after a Host restart. Alternatively, link INSΠRE's
-[default configuration file](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md#configuration-location)
-to your chosen profile.
+Alternatively, link Inspire's [default profile path](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md#configuration)
+to the cloned profile. In a source checkout, the default path is `.inspire/tool-presentations.json`.
+Relative adapter paths resolve from the profile's actual directory, including through a symlink.
+For an entirely native setup, leave the Host without a profile; the former `profiles/native.json`
+is no longer needed.
 
-## Customize
-
-Edit the selected JSON file and refresh the browser to apply it. The
-[declaration reference](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md)
-covers tool and Thinking presentations, field selectors, and supported blocks.
-
-Version and share your profiles independently of INSΠRE releases. Keep credentials
-and runtime data outside this repository.
+Restart the Host after changing the selected path. After editing a profile or adapter, refresh
+the browser; no rebuild is needed. See the [declaration reference](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md)
+to write your own adapters. Keep credentials out of presentation files.
