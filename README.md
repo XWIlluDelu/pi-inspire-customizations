@@ -13,6 +13,8 @@ runs the extensions.
 - [Web tools](modules/web/presentation.json): search results, source checks and retrieved content.
 - [Magic Context](modules/magic-context/presentation.json): tool calls and compaction checkpoints
   labeled with the estimated size of the history chunk processed.
+- [Better OpenAI](modules/service-tier/README.md): service-tier choices in the Thinking selector.
+  Live controls require the extension's structured status; the slash command alone is not enough.
 
 Use **Settings → Adapters** to turn individual adapters on or off. Changes take effect immediately
 and are saved in Inspire preferences, not in this repository. Turning an adapter off restores the

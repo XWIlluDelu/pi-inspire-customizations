@@ -26,6 +26,12 @@
       "name": "Magic Context",
       "path": "../modules/magic-context/presentation.json",
       "enabled": true
+    },
+    {
+      "id": "service-tier",
+      "name": "Better OpenAI",
+      "path": "../modules/service-tier/presentation.json",
+      "enabled": true
     }
   ]
 }
