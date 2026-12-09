@@ -307,5 +307,15 @@
     "ctx_note": "user.context.note",
     "ctx_expand": "user.context.expand",
     "ctx_reduce": "user.context.reduce"
-  }
+  },
+  "checkpoints": [
+    {
+      "source": "magic-context",
+      "title": "Magic Context compacted",
+      "summaryPrefix": "Magic Context compacted:",
+      "legacySummaryPrefix": "Magic Context compacted",
+      "tokensLabel": "History chunk",
+      "tokensDescription": "Estimated tokens in the history chunk sent to Magic Context for processing."
+    }
+  ]
 }

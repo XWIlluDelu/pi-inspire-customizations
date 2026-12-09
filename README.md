@@ -11,7 +11,8 @@ runs the extensions.
 - [Intercom](modules/intercom/presentation.json): tool calls and messages titled by sender.
   Cross-machine messages keep Pi's unverified-origin warning.
 - [Web tools](modules/web/presentation.json): search results, source checks and retrieved content.
-- [Magic Context](modules/magic-context/presentation.json): context-management tool calls.
+- [Magic Context](modules/magic-context/presentation.json): tool calls and compaction checkpoints
+  labeled with the estimated size of the history chunk processed.
 
 Use **Settings → Adapters** to turn individual adapters on or off. Changes take effect immediately
 and are saved in Inspire preferences, not in this repository. Turning an adapter off restores the
