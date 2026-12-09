@@ -86,5 +86,18 @@
   },
   "mappings": {
     "intercom": "user.intercom.call"
+  },
+  "customMessages": {
+    "intercom_message": {
+      "source": "Intercom",
+      "title": [
+        "details.from.name",
+        "details.from.id"
+      ],
+      "body": "details.bodyText",
+      "requireAbsent": [
+        "details.message.crossMachine"
+      ]
+    }
   }
 }

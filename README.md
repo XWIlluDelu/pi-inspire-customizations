@@ -8,7 +8,8 @@ runs the extensions.
 
 - [FFF](modules/fff/presentation.json): search and file-finding cards. Turn this adapter off
   if you use Pi's built-in `grep` and `find` instead of FFF.
-- [Intercom](modules/intercom/presentation.json): Intercom tool calls.
+- [Intercom](modules/intercom/presentation.json): tool calls and messages titled by sender.
+  Cross-machine messages keep Pi's unverified-origin warning.
 - [Web tools](modules/web/presentation.json): search results, source checks and retrieved content.
 - [Magic Context](modules/magic-context/presentation.json): context-management tool calls.
 
