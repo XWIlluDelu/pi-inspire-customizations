@@ -1,29 +1,12 @@
 # Inspire extension adapters
 
-The [personal profile](profiles/personal.json) tells [Inspire](https://github.com/XWIlluDelu/pi-inspire)
-how to display activity from your Pi extensions. The adapters are JSON declarations; Pi still
-runs the extensions.
+Modular JSON adapters that tell [Inspire](https://github.com/XWIlluDelu/pi-inspire) how to display
+activity from Pi extensions, composed via [profiles/personal.json](profiles/personal.json). Pi
+still runs the extensions; these files only control presentation.
 
-## Adapters
+## Setup
 
-- [FFF](modules/fff/presentation.json): search and file-finding cards. Turn this adapter off
-  if you use Pi's built-in `grep` and `find` instead of FFF.
-- [Intercom](modules/intercom/presentation.json): tool calls and messages titled by sender.
-  Cross-machine messages keep Pi's unverified-origin warning.
-- [Web tools](modules/web/presentation.json): search results, source checks and retrieved content.
-- [Magic Context](modules/magic-context/presentation.json): tool calls and compaction checkpoints
-  labeled with the estimated size of the history chunk processed.
-- [Better OpenAI](modules/service-tier/README.md): service-tier choices in the Thinking selector.
-  Live controls require the extension's structured status; the slash command alone is not enough.
-
-Use **Settings → Adapters** to turn individual adapters on or off. Changes take effect immediately
-and are saved in Inspire preferences, not in this repository. Turning an adapter off restores the
-built-in or generic presentation without disabling the Pi extension.
-
-## Set up
-
-Clone this repository separately from Inspire and select its profile in the environment that
-starts the Inspire Host. For example, on Linux:
+Clone this repository separately from Inspire and point the Inspire Host to `profiles/personal.json`:
 
 ```sh
 customizations="${XDG_CONFIG_HOME:-$HOME/.config}/inspire/customizations"
@@ -31,12 +14,36 @@ git clone https://github.com/XWIlluDelu/pi-inspire-customizations.git "$customiz
 export INSPIRE_TOOL_PRESENTATIONS_PATH="$customizations/profiles/personal.json"
 ```
 
-Alternatively, link Inspire's [default profile path](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md#configuration)
-to the cloned profile. In a source checkout, the default path is `.inspire/tool-presentations.json`.
-Relative adapter paths resolve from the profile's actual directory, including through a symlink.
-For an entirely native setup, leave the Host without a profile; the former `profiles/native.json`
-is no longer needed.
+Alternatively, symlink Inspire's
+[default profile path](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md#configuration)
+(`.inspire/tool-presentations.json` in a source checkout) to `profiles/personal.json`; relative
+adapter paths resolve through symlinks. Restart the Host after changing the profile path.
 
-Restart the Host after changing the selected path. After editing a profile or adapter, refresh
-the browser; no rebuild is needed. See the [declaration reference](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md)
-to write your own adapters. Keep credentials out of presentation files.
+If you only use Pi's built-in tools, leave the Host without a profile.
+
+## Adapters
+
+- **[FFF](modules/fff/presentation.json):** search and file-finding cards. Disable if you use Pi's
+  built-in `grep` and `find`.
+- **[Intercom](modules/intercom/presentation.json):** tool calls and local messages titled by sender.
+- **[Web tools](modules/web/presentation.json):** web search, source checks, and retrieved content.
+- **[Magic Context](modules/magic-context/presentation.json):** context tool calls and compaction
+  checkpoints.
+- **[Better OpenAI](modules/service-tier/presentation.json):** service-tier choices in the Thinking
+  selector. Expects a [pi-better-openai](https://github.com/monotykamary/pi-better-openai) build
+  that reports `better-openai:service-tier` status; disable otherwise to keep the default status.
+
+Toggle individual adapters in **Settings → Adapters**. Changes take effect immediately and are saved
+in Inspire preferences, not in this repository. Turning an adapter off restores Inspire's default
+presentation without disabling the Pi extension.
+
+## Customizing
+
+- **Edit an adapter:** update any file under `modules/` and refresh the browser (no rebuild or Host
+  restart required).
+- **Add or remove an adapter:** place a declaration at `modules/<name>/presentation.json` and
+  register it in [profiles/personal.json](profiles/personal.json).
+- **Schema reference:** see Inspire's
+  [declaration reference](https://github.com/XWIlluDelu/pi-inspire/blob/main/docs/tool-presentations.md).
+
+Keep credentials and runtime data out of presentation files.
